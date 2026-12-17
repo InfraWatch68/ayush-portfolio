@@ -438,10 +438,16 @@
     <div class="wrap">
       <p class="eyebrow reveal">Selected work</p>
       <div class="hl-grid">
+        <a class="hl-card reveal" href="#cumberland-runoff">
+          <p class="hl-kicker">Scenario modelling project</p>
+          <h3>Cumberland River Design-Storm Runoff</h3>
+          <p>A 14-subbasin rainfall-runoff workflow that combines NOAA Atlas 14 storms, SCS curve numbers and unit hydrographs to produce scenario hydrographs.</p>
+          <span class="hl-go">Methods and code</span>
+        </a>
         <a class="hl-card reveal" href="#soil-moisture">
-          <p class="hl-kicker">Ongoing &middot; Planning &amp; setup</p>
+          <p class="hl-kicker">Planned extension &middot; Setup underway</p>
           <h3>Physics-Based Soil Moisture Modeling with Noah-MP and HydroBlocks</h3>
-          <p>An independent project on soil-water processes in the Southern Great Plains, beginning with planned soil-column simulations and expanding to distributed hydrological modeling.</p>
+          <p>A planned extension of my rainfall-runoff work toward soil moisture: set up Noah-MP soil-column experiments, then explore distributed HydroBlocks simulations.</p>
           <span class="hl-go">Project overview</span>
         </a>
         <a class="hl-card reveal" href="#research">
@@ -498,22 +504,47 @@
       <p class="eyebrow reveal">Research &amp; Projects</p>
       <h2 class="section-title reveal">Work that turns terrain data into decisions.</h2>
 
+      <article id="cumberland-runoff" class="card reveal" style="scroll-margin-top:90px;">
+        <div class="card-top">
+          <span class="tag tag-live">Scenario modelling project</span>
+          <span class="tag tag-role">Independent project</span>
+        </div>
+        <h3>Cumberland River Design-Storm Runoff Modelling</h3>
+        <p class="venue">14 subbasins &middot; Python &middot; NOAA Atlas 14 &middot; SCS-CN</p>
+        <p class="summary">
+          I built a semi-distributed workflow to compare design-storm runoff across 14 Cumberland River subbasins.
+          The notebook produces scenario hydrographs and runoff volumes for five return periods and nine rainfall
+          temporal distributions. These are model scenarios, not a measured-discharge validation.
+        </p>
+        <a class="preprint-link" href="https://github.com/ayushkarkiofficial-lgtm/Cumberland_discharge_SCN" target="_blank" rel="noopener">
+          View notebook and inputs on GitHub &rarr;
+        </a>
+        <p class="method-label">Process used in the notebook</p>
+        <ul class="method">
+          <li><strong>Prepare storm inputs:</strong> extract NOAA Atlas 14 design-rainfall depths for each subbasin and return period, then apply the 24-hour temporal distributions.</li>
+          <li><strong>Represent watershed conditions:</strong> combine subbasin areas, land-use and hydrologic-soil-group shares with a curve-number lookup table to calculate area-weighted SCS curve numbers.</li>
+          <li><strong>Calculate runoff:</strong> apply initial abstraction and SCS-CN excess-rainfall calculations, then convert cumulative excess to rainfall increments.</li>
+          <li><strong>Build subbasin hydrographs:</strong> calculate the dimensionless unit hydrograph from time of concentration and convolve it with the excess-rainfall increments.</li>
+          <li><strong>Combine flows:</strong> interpolate the hydrographs, shift each by its downstream travel time, and sum the aligned flows at the watershed outlet.</li>
+          <li><strong>Export scenarios:</strong> save hydrograph CSVs and runoff-volume tables for the return-period and temporal-pattern combinations.</li>
+        </ul>
+        <p class="summary">The notebook uses illustrative land-use and soil-group inputs; it does not show calibration or validation against observed discharge.</p>
+      </article>
+
       <article id="soil-moisture" class="card reveal" style="scroll-margin-top:90px;">
         <div class="card-top">
-          <span class="tag tag-live">Ongoing &middot; Planning &amp; setup</span>
+          <span class="tag tag-live">Planned extension &middot; Setup underway</span>
           <span class="tag tag-role">Independent personal project</span>
         </div>
         <h3>Physics-Based Soil Moisture Modeling with Noah-MP and HydroBlocks</h3>
         <p class="venue">Southern Great Plains, USA</p>
         <p class="summary">
-          An independent project investigating how rainfall, soil hydraulic properties, vegetation, and lateral water
-          movement influence soil moisture across spatial scales. The planned workflow begins with Noah-MP
-          soil-column simulations and expands to HydroBlocks for distributed hydrological modeling, followed by
-          validation and sensitivity analysis. This extends my rainfall-runoff modeling interests toward soil-water
-          processes and spatial hydrology.
+          This is a planned extension of my rainfall-runoff modelling toward soil-water processes and spatial hydrology.
+          The intended workflow begins with Noah-MP soil-column experiments, expands to distributed HydroBlocks
+          simulations, and then compares modelled soil moisture with observations.
         </p>
         <p class="method-label">Current stage</p>
-        <p class="summary">Planning and setup; simulations are planned to begin shortly.</p>
+        <p class="summary">Setup is underway. Simulations, validation and results are still planned.</p>
         <p class="method-label">Planned workflow</p>
         <ul class="method">
           <li><strong>Noah-MP soil columns:</strong> examine soil moisture responses to rainfall, soil hydraulic properties, and vegetation.</li>
