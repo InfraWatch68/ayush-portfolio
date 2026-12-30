@@ -446,8 +446,8 @@
         </a>
         <a class="hl-card reveal" href="#soil-moisture">
           <p class="hl-kicker">Planned extension &middot; Setup underway</p>
-          <h3>Physics-Based Soil Moisture Modeling with Noah-MP and HydroBlocks</h3>
-          <p>A planned extension of my rainfall-runoff work toward soil moisture: set up Noah-MP soil-column experiments, then explore distributed HydroBlocks simulations.</p>
+          <h3>Noah-MP Soil Moisture Modelling and Planned WRF-Hydro Extension</h3>
+          <p>Noah-MP soil-moisture and runoff setup is underway, with distributed HydroBlocks experiments and a further extension to WRF-Hydro planned.</p>
           <span class="hl-go">Project overview</span>
         </a>
         <a class="hl-card reveal" href="#research">
@@ -464,8 +464,8 @@
         </a>
         <a class="hl-card reveal" href="#research">
           <p class="hl-kicker">Personal project</p>
-          <h3>GR4J Rainfall-Runoff Model with Metaheuristic Calibration</h3>
-          <p>A conceptual daily rainfall-runoff model built from its governing equations, calibrated with differential evolution to KGE ≈ 0.88 and probed for equifinality with an RS-SPSO search, on a monsoon-analogue catchment.</p>
+          <h3>GR4J Calibration, Equifinality and Seasonal Analysis</h3>
+          <p>From CAMELS-AUS to six Nepal catchments: optimizer comparison, temporal validation, equifinality and completed seasonal analysis. Seasonal variation points to testing snow processes next.</p>
           <span class="hl-go">Read more ↓</span>
         </a>
         <a class="hl-card reveal" href="#thesis">
@@ -536,19 +536,21 @@
           <span class="tag tag-live">Planned extension &middot; Setup underway</span>
           <span class="tag tag-role">Independent personal project</span>
         </div>
-        <h3>Physics-Based Soil Moisture Modeling with Noah-MP and HydroBlocks</h3>
+        <h3>Noah-MP Soil Moisture Modelling and Planned WRF-Hydro Extension</h3>
         <p class="venue">Southern Great Plains, USA</p>
         <p class="summary">
           This is a planned extension of my rainfall-runoff modelling toward soil-water processes and spatial hydrology.
-          The intended workflow begins with Noah-MP soil-column experiments, expands to distributed HydroBlocks
-          simulations, and then compares modelled soil moisture with observations.
+          The intended workflow begins with Noah-MP soil-column experiments, explores distributed HydroBlocks
+          simulations, and is to be extended to WRF-Hydro for runoff and hydrological routing.
+          Modelled soil moisture and streamflow will be compared with observations as the work develops.
         </p>
         <p class="method-label">Current stage</p>
-        <p class="summary">Setup is underway. Simulations, validation and results are still planned.</p>
+        <p class="summary">Noah-MP/HRLDAS setup is underway. Simulations and validation are still planned; WRF-Hydro is a future extension.</p>
         <p class="method-label">Planned workflow</p>
         <ul class="method">
           <li><strong>Noah-MP soil columns:</strong> examine soil moisture responses to rainfall, soil hydraulic properties, and vegetation.</li>
-          <li><strong>HydroBlocks:</strong> extend the analysis to distributed hydrological modeling and lateral water movement across the landscape.</li>
+          <li><strong>HydroBlocks:</strong> explore distributed hydrological modelling and lateral water movement across the landscape.</li>
+          <li><strong>WRF-Hydro extension:</strong> extend the Noah-MP work to runoff generation and hydrological routing; implementation and evaluation are planned.</li>
           <li><strong>Validation and sensitivity analysis:</strong> compare modeled soil moisture with observations and assess how input and parameter choices influence the results.</li>
         </ul>
       </article>
@@ -615,11 +617,11 @@
 
       <article class="card reveal">
         <div class="card-top">
-          <span class="tag tag-live">Complete</span>
+          <span class="tag tag-live">Seasonal analysis completed &middot; Snow extension planned</span>
           <span class="tag tag-role">Personal project</span>
         </div>
-        <h3>Physically-Based Rainfall-Runoff Modelling with Metaheuristic Calibration</h3>
-        <p class="venue">Personal research project · GR4J · CAMELS-AUS · Python (NumPy · pandas)</p>
+        <h3>Conceptual Rainfall-Runoff Modelling: Calibration, Equifinality and Seasonal Diagnostics</h3>
+        <p class="venue">Personal research project · GR4J · CAMELS-AUS and six Nepal catchments · Python and airGR</p>
         <p class="summary">
           Conceptual rainfall-runoff models turn daily rainfall and evaporation into streamflow, and they are the workhorses of
           water-resource planning in data-sparse basins. I built the <strong>GR4J</strong> model directly from its governing
@@ -627,6 +629,8 @@
           choosing a snow-free, monsoon-analogue catchment as a stand-in for Nepali conditions. To probe the equifinality of
           well-performing parameter sets I then ran a <strong>respawning speciation-based PSO (RS-SPSO)</strong>,
           and stress-tested transferability with Klemeš split-sample and differential split-sample validation.
+          I have since extended the work to six Himalayan catchments in Nepal, comparing airGR, DE and RS-SPSO
+          and examining seasonal parameter variation, temporal validation and equifinality.
         </p>
         <a class="preprint-link" href="https://github.com/ayushkarkiofficial-lgtm/GR4J-metaheuristic-calibration" target="_blank" rel="noopener">
           View the code on GitHub → github.com/ayushkarkiofficial-lgtm/GR4J-metaheuristic-calibration
@@ -636,10 +640,15 @@
           <li><strong>Model from first principles:</strong> implemented the GR4J production and routing stores and the S-curve unit hydrographs directly from the governing equations (Perrin et al., 2003) in NumPy and pandas.</li>
           <li><strong>Clean data pipeline:</strong> turned raw CAMELS-AUS v2 records into a paired daily series of precipitation, Morton PET and streamflow, with no-data handling and a long-term water-balance check.</li>
           <li><strong>Baseline calibration:</strong> fit the four GR4J parameters against a KGE objective by differential evolution (SciPy) with a two-year warm-up, guarding the search against non-physical parameter sets.</li>
-          <li><strong>Honest evaluation:</strong> scored with NSE, KGE (with its r, α and β decomposition) and PBIAS, reaching <strong>KGE ≈ 0.88</strong> and <strong>NSE ≈ 0.76</strong> with <strong>PBIAS under 1%</strong> on the study catchment (CAMELS-AUS gauge 114001A).</li>
+          <li><strong>CAMELS-AUS calibration:</strong> scored with NSE, KGE and PBIAS; the reported KGE around 0.87 is a calibration result, separate from the wet/dry transfer tests below (gauge 114001A).</li>
           <li><strong>Multimodal calibration &amp; equifinality:</strong> extended the search with a respawning speciation-based particle swarm (RS-SPSO) that recovers several distinct parameter sets all calibrating to <strong>KGE ≈ 0.84–0.87</strong> — a direct look at the equifinality hidden behind a single "best" fit.</li>
           <li><strong>Transferability testing:</strong> applied the Klemeš split-sample and differential split-sample scheme — calibrating on the wettest multi-year block and validating on the driest, and vice-versa, with warm-up handled per split. Calibration <strong>KGE ≈ 0.83–0.91</strong> falls to validation <strong>KGE ≈ 0.23–0.48</strong> under regime transfer — a candid measure of how far the calibrated model does, and does not, travel between climates.</li>
+          <li><strong>Six Nepal catchments:</strong> MERIT Hydro basin delineation, discharge quality control and ERA5-Land forcing preparation; 1979 warm-up, 1980&ndash;1999 calibration and 2000&ndash;2019 validation. Compared airGR's Michel algorithm, DE and RS-SPSO, including a revised optimizer and mode-grouping checks.</li>
+          <li><strong>Seasonal analysis completed:</strong> compared one annual parameter set with three seasonal sets in a continuous simulation. Seasonal parameters varied markedly; the DE melt-season exchange parameter reached its upper bound at all six catchments. Seasonal DE validation KGE increased from 0.760 to 0.878 at Asaraghat and 0.706 to 0.782 at Betrawati, but fell from 0.763 to 0.734 at Rabuwa Bazar.</li>
+          <li><strong>Snow-process motivation:</strong> winter overestimation, pre-monsoon underestimation and seasonal parameter variation are consistent with compensation for missing snow processes. They motivate CemaNeige-GR4J and snow-observation analysis next; forcing uncertainty, equifinality and overfitting remain alternative explanations.</li>
         </ul>
+        <a class="preprint-link" href="https://github.com/ayushkarkiofficial-lgtm/GR4J-metaheuristic-calibration/tree/main/himalayan_extension" target="_blank" rel="noopener">Six-catchment methods, code and aggregate results →</a>
+        <p class="summary">The Himalayan results are preliminary. Snow coupling and snow validation are planned. Confidential discharge observations and daily outputs are not published.</p>
       </article>
     </div>
   </section>
